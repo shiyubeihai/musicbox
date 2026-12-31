@@ -342,7 +342,7 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     CX = W * 0.46;
     CY = H * 0.50;
-    R = Math.min(W * 0.335, H * 0.37);
+    R = Math.min(W * 0.355, H * 0.40);
     DCX = r.left + CX;          // 唱盘圆心在视口中的位置，银河以此为中心
     DCY = r.top + CY;
     buildBg();
@@ -609,46 +609,26 @@
     var K = tune.midis.length;
     ctx.clearRect(0, 0, W, H);
 
-    /* 木底座 */
-    var bw = R * 2.80, bh = R * 2.64;
-    var bx = CX - bw / 2 + R * 0.10, by = CY - bh / 2;
-    ctx.save();
-    ctx.shadowColor = 'rgba(90,60,30,.28)';
-    ctx.shadowBlur = R * 0.14;
-    ctx.shadowOffsetY = R * 0.05;
-    rr(bx, by, bw, bh, R * 0.16);
-    var g = ctx.createLinearGradient(0, by, 0, by + bh);
-    g.addColorStop(0, '#CE9865');
-    g.addColorStop(0.45, '#AE7647');
-    g.addColorStop(1, '#7F4F2C');
-    ctx.fillStyle = g;
-    ctx.fill();
-    ctx.restore();
-
-    /* 木纹 */
-    ctx.save();
-    rr(bx, by, bw, bh, R * 0.16); ctx.clip();
-    ctx.strokeStyle = 'rgba(80,45,20,.10)';
-    ctx.lineWidth = 1;
-    for (var i = 0; i < 7; i++){
-      var yy = by + bh * (0.12 + i * 0.13);
-      ctx.beginPath();
-      ctx.moveTo(bx, yy);
-      ctx.bezierCurveTo(bx + bw * 0.3, yy - 6, bx + bw * 0.6, yy + 7, bx + bw, yy - 2);
-      ctx.stroke();
-    }
-    ctx.restore();
-    rr(bx + 4, by + 4, bw - 8, bh - 8, R * 0.13);
-    ctx.strokeStyle = 'rgba(255,235,200,.18)';
-    ctx.lineWidth = 1.5; ctx.stroke();
+    /* 悬浮光晕：圆盘外缘把背后的银河压暗一点，让它像浮在星空上 */
+    var halo = ctx.createRadialGradient(CX, CY, R * 0.96, CX, CY, R * 1.45);
+    halo.addColorStop(0, 'rgba(4,7,18,.62)');
+    halo.addColorStop(0.22, 'rgba(4,7,18,.34)');
+    halo.addColorStop(0.6, 'rgba(4,7,18,.11)');
+    halo.addColorStop(1, 'rgba(4,7,18,0)');
+    ctx.beginPath(); ctx.arc(CX, CY, R * 1.45, 0, Math.PI * 2);
+    ctx.fillStyle = halo; ctx.fill();
 
     /* 唱盘 */
     var discGrad = ctx.createRadialGradient(CX - R * 0.25, CY - R * 0.3, R * 0.1, CX, CY, R);
     discGrad.addColorStop(0, '#EED27E');
     discGrad.addColorStop(0.55, '#D5AE56');
     discGrad.addColorStop(1, '#A87E32');
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,212,128,.38)';
+    ctx.shadowBlur = R * 0.10;
     ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2);
     ctx.fillStyle = discGrad; ctx.fill();
+    ctx.restore();
     ctx.lineWidth = R * 0.03;
     ctx.strokeStyle = 'rgba(90,60,20,.5)';
     ctx.stroke();
