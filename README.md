@@ -1,2 +1,135 @@
-# musicbox
-Music autobox for fun.
+# 旋转八音盒 · Music Box
+
+转一转，听听老曲子——一只放在缓缓旋转的银河里的八音盒。纯前端、单文件、可离线安装。
+
+A tiny music box spinning in a slow galaxy. Pure front end, single file, installable and offline-ready.
+
+[中文](#中文) · [English](#english)
+
+线上地址 / Live: `https://<你的用户名>.github.io/musicbox/`
+
+---
+
+## 中文
+
+### 是什么
+
+一个只在浏览器里跑的小玩具：金色唱盘上钉着一圈圈音钉，转到音梳就响。没有后端、没有外部依赖、没有音频文件——所有声音都是 Web Audio 现场合成的音乐盒音色，断网照样用。
+
+唱盘后面是一整片慢慢旋转的银河：两条主旋臂、两条细旋臂、暖色银心和会闪的星。
+
+### 曲目（预设 10 首）
+
+| 曲目 | 时长 | 说明 |
+|---|---|---|
+| 小星星 | 0:09 | |
+| 欢乐颂 | 0:17 | |
+| 卡农 | 0:10 | 旋律 + 低音双声部 |
+| 康定情歌 | 0:21 | 1=F |
+| 绿袖子 | 0:39 | A 小调 |
+| 我的祖国 | 1:01 | 1=F，主歌 → 副歌 → 尾声 |
+| 大海啊故乡 | 1:28 | 1=F 3/4，含前奏 |
+| 国际歌 | 1:24 | 1=♭B，前奏 + 主歌 + 副歌 + 尾声 |
+| 世界赠予我的 | 2:00 | 1=♭B，精简版：前奏 + 主歌 + 副歌 + 结尾 + 尾句 |
+| 最美好的前途 | 0:55 | 1=D，含三连音 |
+
+### 怎么玩
+
+- **开始**后唱盘自动转；点曲目切换
+- **❚❚ / ▶** 暂停、继续；**■** 停止并回到本曲开头
+- **连播**（默认开）：一曲播完自动接下一首，最后一首播完绕回第一首；关掉则单曲循环
+- **速度**滑块 70%–130%：唱盘、银河和闪烁的星一起变快/变慢
+- **声**：静音开关
+- **拖动唱盘**可以手转（暂停时也能手摇），银河会跟着同向转动一点
+
+### 手机上安装（PWA）
+
+必须用 `https://` 地址打开，直接用文件双击打开（`file://`）装不了。
+
+- **iPhone / iPad**：Safari 打开 → 分享按钮 → 「添加到主屏幕」
+- **Android**：Chrome 打开 → 右上角菜单 → 「安装应用」或「添加到主屏幕」
+
+装好后从主屏幕图标进入，是独立窗口，没有地址栏；断网也能用（曲谱、图标、缓存都在本地）。
+
+### 目录结构
+
+```
+musicbox/
+├── index.html            八音盒本体（单文件，无外部依赖）
+├── manifest.json         PWA 清单
+├── sw.js                 离线缓存（改 index.html 后把 VERSION 加一）
+├── icons/
+│   ├── favicon.svg       站点图标（矢量）
+│   ├── icon-192.png
+│   ├── icon-512.png
+│   ├── icon-maskable-512.png
+│   └── apple-touch-icon.png
+├── README.md
+├── .nojekyll             关闭 GitHub Pages 的 Jekyll 处理
+└── .gitignore
+```
+
+### 本地预览
+
+```bash
+cd musicbox
+bun -e 'Bun.serve({port:8080,fetch(req){const p=new URL(req.url).pathname;const f=p==="/"?"/index.html":p;return new Response(Bun.file("."+f));}})'
+# 浏览器打开 http://localhost:8080/
+```
+
+### 更新提醒
+
+- 改了 `index.html` 之后：`sw.js` 里的 `VERSION` 加一（如 `1.0.1`），否则已安装的手机还在用旧缓存。
+- 桌面正本：`~/Desktop/旋转八音盒.html`，与 `musicbox/index.html` 保持一致（只需复制覆盖）。
+- 加新曲子：在 `index.html` 的 `TUNES` 数组里加一条 `makeTune('曲名', 每步毫秒, ['音名:步数 …'])`，芯片按钮会自动生成。
+
+---
+
+## English
+
+### What it is
+
+A small browser toy: a golden pinned drum turns past a steel comb and the pins make the notes. No backend, no external dependencies, no audio files — every sound is synthesised live with Web Audio, and it works offline.
+
+Behind the drum sits a slowly turning galaxy: two bright spiral arms, two thin ones, a warm core and twinkling stars.
+
+### Tunes (10 preset)
+
+Twinkle Twinkle Little Star · Ode to Joy · Canon · Kangding Love Song · Greensleeves · My Motherland · Oh Sea, My Hometown · The Internationale · What the World Gave Me · The Brightest Future.
+
+### Controls
+
+- **Start**, then tap a tune chip to switch
+- **❚❚ / ▶** pause and resume; **■** stop and rewind to the start of the tune
+- **连播** (auto-next, on by default): when a tune ends the next one starts, wrapping around after the last; turn it off for single-tune repeat
+- **速度** slider 70%–130% speeds up the drum, the galaxy and the twinkle together
+- **声** toggles mute
+- **Drag the drum** to hand-crank it (works while paused too); the galaxy turns along a little
+
+### Install on a phone (PWA)
+
+Needs an `https://` URL; opening the file directly (`file://`) cannot be installed.
+
+- **iPhone / iPad**: open in Safari → Share → Add to Home Screen
+- **Android**: open in Chrome → menu → Install app / Add to Home screen
+
+Once installed it opens in its own window with no address bar, and stays usable offline.
+
+### Files
+
+```
+musicbox/
+├── index.html            the music box itself (single file, no external deps)
+├── manifest.json         PWA manifest
+├── sw.js                 offline cache (bump VERSION whenever index.html changes)
+├── icons/                favicon.svg · icon-192 · icon-512 · icon-maskable-512 · apple-touch-icon
+├── README.md
+├── .nojekyll             disable Jekyll on GitHub Pages
+└── .gitignore
+```
+
+### Notes for updates
+
+- After editing `index.html`, bump `VERSION` in `sw.js` (e.g. `1.0.1`), or installed phones keep the old cache.
+- The desktop master is `~/Desktop/旋转八音盒.html`; copy it over `musicbox/index.html` to publish.
+- To add a tune, append one `makeTune('Name', msPerStep, ['C5:2 D5:2 …'])` entry to `TUNES` in `index.html`; the chips are generated automatically.
