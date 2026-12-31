@@ -40,7 +40,19 @@ A tiny music box spinning in a slow galaxy. Pure front end, single file, install
 - **连播**（默认开）：一曲播完自动接下一首，最后一首播完绕回第一首；关掉则单曲循环
 - **速度**滑块 70%–130%：唱盘、银河和闪烁的星一起变快/变慢
 - **声**：静音开关
+- **音色**：八音盒（合成音梳）· 钢琴 · 古筝 · 竖琴，随时可切换；暂停时仍可拖盘手摇
 - **拖动唱盘**可以手转（暂停时也能手摇），银河会跟着同向转动一点
+
+### 音色与素材来源
+
+| 音色 | 实现 | 来源 |
+|---|---|---|
+| 八音盒 | Web Audio 合成：正弦基音 + 2f 正弦 + 3f 三角波泛音，4ms 起音、指数衰减 | 无外部素材 |
+| 钢琴 | 三角钢琴多采样，每 3 个半音一个根音（C3–A5，12 个），其余移调播放；采样 44.1kHz 单声道 AAC 内嵌 | **Salamander Grand Piano V3（Yamaha C5）**，Alexander Holm，CC-BY 3.0 |
+| 古筝 | Karplus-Strong 拨弦建模，运行时生成 12 个根音（含短促指甲拨弦噪声），不占文件体积 | 无外部素材 |
+| 竖琴 | 竖琴多采样，10 个根音（C3–G5），移调播放 | **tonejs-instruments**（harp） |
+
+钢琴、竖琴采样均裁剪到 2.7–3.3 秒并做 RMS 归一化，以 base64 形式内嵌在 `index.html` 中（整页约 0.7MB），断网可用。
 
 ### 手机上安装（PWA）
 
@@ -104,6 +116,8 @@ Twinkle Twinkle Little Star · Ode to Joy · Canon · Kangding Love Song · Gree
 - **连播** (auto-next, on by default): when a tune ends the next one starts, wrapping around after the last; turn it off for single-tune repeat
 - **速度** slider 70%–130% speeds up the drum, the galaxy and the twinkle together
 - **声** toggles mute
+- **音色** (timbre): music box (synth comb) · grand piano · guzheng · harp, switchable any time
+- **Timbre & credits**: piano samples are Salamander Grand Piano V3 (Yamaha C5, Alexander Holm, CC-BY 3.0), 12 roots C3–A5 mono AAC embedded in the page; harp samples from tonejs-instruments (10 roots C3–G5); guzheng is a Karplus-Strong plucked-string model generated at runtime; the music box is pure synthesis. No external files are fetched at runtime.
 - **Drag the drum** to hand-crank it (works while paused too); the galaxy turns along a little
 
 ### Install on a phone (PWA)
