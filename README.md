@@ -18,13 +18,12 @@ A tiny music box spinning in a slow galaxy. Pure front end, single file, install
 
 唱盘后面是一整片慢慢旋转的银河：两条主旋臂、两条细旋臂、暖色银心和会闪的星。
 
-### 曲目（预设 14 首）
+### 曲目（预设 13 首）
 
 | 曲目 | 时长 | 说明 |
 |---|---|---|
 | 小星星 | 0:09 | |
 | 欢乐颂 | 0:17 | |
-| 卡农 | 0:10 | 旋律 + 低音双声部 |
 | 绿袖子 | 0:39 | A 小调 |
 | 我的祖国 | 1:01 | 1=F，主歌 → 副歌 → 尾声 |
 | 大海啊故乡 | 1:28 | 1=F 3/4，含前奏 |
@@ -41,7 +40,7 @@ A tiny music box spinning in a slow galaxy. Pure front end, single file, install
 
 - **开始**后唱盘自动转；点曲目切换
 - **❚❚ / ▶** 暂停、继续；**■** 停止并回到本曲开头
-- **连播**（默认开）：一曲播完自动接下一首，最后一首播完绕回第一首；关掉则单曲循环
+- **播放顺序**（三选一）：**连播**（默认）一曲播完接下一首，最后一首播完绕回第一首；**随机** 播完后随机换一首，不会连着放同一首；**单曲** 本曲循环
 - **速度**滑块 70%–130%：唱盘、银河和闪烁的星一起变快/变慢
 - **声**：静音开关
 - **音色**：八音盒（合成音梳）· 钢琴 · 扬琴 · 竖琴，随时可切换；暂停时仍可拖盘手摇
@@ -109,15 +108,15 @@ A small browser toy: a golden pinned drum turns past a steel comb and the pins m
 
 Behind the drum sits a slowly turning galaxy: two bright spiral arms, two thin ones, a warm core and twinkling stars.
 
-### Tunes (14 preset)
+### Tunes (13 preset)
 
-Twinkle Twinkle Little Star · Ode to Joy · Canon · Greensleeves · My Motherland · Oh Sea, My Hometown · The Internationale · What the World Gave Me · The Brightest Future · Katyusha · Yan Wu Xie · Dong Feng Po · Singing and Smiling · Playing My Beloved Pipa.
+Twinkle Twinkle Little Star · Ode to Joy · Greensleeves · My Motherland · Oh Sea, My Hometown · The Internationale · What the World Gave Me · The Brightest Future · Katyusha · Yan Wu Xie · Dong Feng Po · Singing and Smiling · Playing My Beloved Pipa.
 
 ### Controls
 
 - **Start**, then tap a tune chip to switch
 - **❚❚ / ▶** pause and resume; **■** stop and rewind to the start of the tune
-- **连播** (auto-next, on by default): when a tune ends the next one starts, wrapping around after the last; turn it off for single-tune repeat
+- **Play order** (pick one): **连播** (auto-next, default) — the next tune starts when one ends, wrapping after the last; **随机** — a random other tune is picked; **单曲** — the current tune repeats
 - **速度** slider 70%–130% speeds up the drum, the galaxy and the twinkle together
 - **声** toggles mute
 - **音色** (timbre): music box (synth comb) · grand piano · yangqin (hammered dulcimer) · harp, switchable any time
