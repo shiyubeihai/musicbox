@@ -14,24 +14,28 @@ A tiny music box spinning in a slow galaxy. Pure front end, single file, install
 
 ### 是什么
 
-一个只在浏览器里跑的小玩具：金色唱盘上钉着一圈圈音钉，转到音梳就响。没有后端、没有外部依赖、没有音频文件——所有声音都是 Web Audio 现场合成的音乐盒音色，断网照样用。
+一个只在浏览器里跑的小玩具：金色唱盘上钉着一圈圈音钉，转到音梳就响。没有后端、没有外部依赖、不请求任何外部文件——八音盒和扬琴是 Web Audio 现场合成，钢琴和竖琴的采样内嵌在页面里，断网照样用。
 
 唱盘后面是一整片慢慢旋转的银河：两条主旋臂、两条细旋臂、暖色银心和会闪的星。
 
-### 曲目（预设 10 首）
+### 曲目（预设 14 首）
 
 | 曲目 | 时长 | 说明 |
 |---|---|---|
 | 小星星 | 0:09 | |
 | 欢乐颂 | 0:17 | |
 | 卡农 | 0:10 | 旋律 + 低音双声部 |
-| 康定情歌 | 0:21 | 1=F |
 | 绿袖子 | 0:39 | A 小调 |
 | 我的祖国 | 1:01 | 1=F，主歌 → 副歌 → 尾声 |
 | 大海啊故乡 | 1:28 | 1=F 3/4，含前奏 |
 | 国际歌 | 1:24 | 1=♭B，前奏 + 主歌 + 副歌 + 尾声 |
 | 世界赠予我的 | 2:00 | 1=♭B，精简版：前奏 + 主歌 + 副歌 + 结尾 + 尾句 |
 | 最美好的前途 | 0:55 | 1=D，含三连音 |
+| 喀秋莎 | 0:18 | 1=G 2/4，主歌 + 副歌 + 结束句 |
+| 燕无歇 | 1:46 | 1=♭A 4/4，主歌 + 副歌两段 + 间奏 |
+| 东风破 | 2:36 | 1=G 4/4，主歌 + 副歌 + 结尾转 1=♭A |
+| 歌声与微笑 | 0:45 | 1=D 4/4，主歌 + 副歌 |
+| 弹起我心爱的土琵琶 | 1:35 | 1=G 4/4，中段原谱按 2 拍分小节，已归一为 4/4 |
 
 ### 怎么玩
 
@@ -40,7 +44,7 @@ A tiny music box spinning in a slow galaxy. Pure front end, single file, install
 - **连播**（默认开）：一曲播完自动接下一首，最后一首播完绕回第一首；关掉则单曲循环
 - **速度**滑块 70%–130%：唱盘、银河和闪烁的星一起变快/变慢
 - **声**：静音开关
-- **音色**：八音盒（合成音梳）· 钢琴 · 古筝 · 竖琴，随时可切换；暂停时仍可拖盘手摇
+- **音色**：八音盒（合成音梳）· 钢琴 · 扬琴 · 竖琴，随时可切换；暂停时仍可拖盘手摇
 - **拖动唱盘**可以手转（暂停时也能手摇），银河会跟着同向转动一点
 
 ### 音色与素材来源
@@ -49,7 +53,7 @@ A tiny music box spinning in a slow galaxy. Pure front end, single file, install
 |---|---|---|
 | 八音盒 | Web Audio 合成：正弦基音 + 2f 正弦 + 3f 三角波泛音，4ms 起音、指数衰减 | 无外部素材 |
 | 钢琴 | 三角钢琴多采样，每 3 个半音一个根音（C3–A5，12 个），其余移调播放；采样 44.1kHz 单声道 AAC 内嵌 | **Salamander Grand Piano V3（Yamaha C5）**，Alexander Holm，CC-BY 3.0 |
-| 古筝 | Karplus-Strong 拨弦建模，运行时生成 12 个根音（含短促指甲拨弦噪声），不占文件体积 | 无外部素材 |
+| 扬琴 | 击弦模态合成：钢弦谐波（含轻微不谐和）、双弦差频、竹槌短促敲击；开始后在后台生成 12 个根音，不占文件体积 | 无外部素材 |
 | 竖琴 | 竖琴多采样，10 个根音（C3–G5），移调播放 | **tonejs-instruments**（harp） |
 
 钢琴、竖琴采样均裁剪到 2.7–3.3 秒并做 RMS 归一化，以 base64 形式内嵌在 `index.html` 中（整页约 0.7MB），断网可用。
@@ -101,13 +105,13 @@ bun -e 'Bun.serve({port:8080,fetch(req){const p=new URL(req.url).pathname;const 
 
 ### What it is
 
-A small browser toy: a golden pinned drum turns past a steel comb and the pins make the notes. No backend, no external dependencies, no audio files — every sound is synthesised live with Web Audio, and it works offline.
+A small browser toy: a golden pinned drum turns past a steel comb and the pins make the notes. No backend, no external dependencies, no network requests — the music box and yangqin are synthesised live with Web Audio, while the piano and harp samples are embedded in the page; it works offline.
 
 Behind the drum sits a slowly turning galaxy: two bright spiral arms, two thin ones, a warm core and twinkling stars.
 
-### Tunes (10 preset)
+### Tunes (14 preset)
 
-Twinkle Twinkle Little Star · Ode to Joy · Canon · Kangding Love Song · Greensleeves · My Motherland · Oh Sea, My Hometown · The Internationale · What the World Gave Me · The Brightest Future.
+Twinkle Twinkle Little Star · Ode to Joy · Canon · Greensleeves · My Motherland · Oh Sea, My Hometown · The Internationale · What the World Gave Me · The Brightest Future · Katyusha · Yan Wu Xie · Dong Feng Po · Singing and Smiling · Playing My Beloved Pipa.
 
 ### Controls
 
@@ -116,8 +120,8 @@ Twinkle Twinkle Little Star · Ode to Joy · Canon · Kangding Love Song · Gree
 - **连播** (auto-next, on by default): when a tune ends the next one starts, wrapping around after the last; turn it off for single-tune repeat
 - **速度** slider 70%–130% speeds up the drum, the galaxy and the twinkle together
 - **声** toggles mute
-- **音色** (timbre): music box (synth comb) · grand piano · guzheng · harp, switchable any time
-- **Timbre & credits**: piano samples are Salamander Grand Piano V3 (Yamaha C5, Alexander Holm, CC-BY 3.0), 12 roots C3–A5 mono AAC embedded in the page; harp samples from tonejs-instruments (10 roots C3–G5); guzheng is a Karplus-Strong plucked-string model generated at runtime; the music box is pure synthesis. No external files are fetched at runtime.
+- **音色** (timbre): music box (synth comb) · grand piano · yangqin (hammered dulcimer) · harp, switchable any time
+- **Timbre & credits**: piano samples are Salamander Grand Piano V3 (Yamaha C5, Alexander Holm, CC-BY 3.0), 12 roots C3–A5 mono AAC embedded in the page; harp samples from tonejs-instruments (10 roots C3–G5); yangqin is a modal strike-model of hammered steel strings (slightly inharmonic partials, detuned double courses, short mallet knock) generated in the background after start; the music box is pure synthesis. No external files are fetched at runtime.
 - **Drag the drum** to hand-crank it (works while paused too); the galaxy turns along a little
 
 ### Install on a phone (PWA)
