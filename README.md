@@ -59,7 +59,7 @@ A tiny music box spinning in a slow galaxy. Pure front end, single file, install
 - **播放顺序**（三选一）：**连播**（默认）一曲播完接下一首，最后一首播完绕回第一首（「最美好的前途」例外：放完自动加播一遍再往下）；**随机** 播完后随机换一首，不会连着放同一首；**单曲** 本曲循环
 - **速度**滑块 70%–130%：唱盘、银河和闪烁的星一起变快/变慢
 - **声**：静音开关
-- **音色**：八音盒（合成音梳）· 钢琴 · 扬琴 · 竖琴，随时可切换；暂停时仍可拖盘手摇
+- **音色**：八音盒（合成音梳）· 钢琴 · 扬琴 · 竖琴 · 手风琴，随时可切换；暂停时仍可拖盘手摇
 - **拖动唱盘**可以手转（暂停时也能手摇），银河会跟着同向转动一点
 
 ### 音色与素材来源
@@ -70,6 +70,7 @@ A tiny music box spinning in a slow galaxy. Pure front end, single file, install
 | 钢琴 | 三角钢琴多采样，每 3 个半音一个根音（C3–A5，12 个），其余移调播放；采样 44.1kHz 单声道 AAC 内嵌 | **Salamander Grand Piano V3（Yamaha C5）**，Alexander Holm，CC-BY 3.0 |
 | 扬琴 | 击弦模态合成：钢弦谐波（含轻微不谐和）、双弦差频、竹槌短促敲击；开始后在后台生成 12 个根音，不占文件体积 | 无外部素材 |
 | 竖琴 | 竖琴多采样，10 个根音（C3–G5），移调播放 | **tonejs-instruments**（harp） |
+| 手风琴 | 自由簧合成：12 个整数泛音 + 主副双簧（约 ±1.6 音分，慢拍颤，“俄式/中式干调”）+ 起音气流噪声；按谱面时值起音 28ms、保持、收音 90ms | 无外部素材 |
 
 钢琴、竖琴采样均裁剪到 2.7–3.3 秒并做 RMS 归一化，以 base64 形式内嵌在 `index.html` 中（整页约 0.7MB），断网可用。
 
@@ -135,7 +136,7 @@ Sweet Honey · Lu Bing Hua · Twinkle Twinkle Little Star · Ode to Joy · Green
 - **Play order** (pick one): **连播** (auto-next, default) — the next tune starts when one ends, wrapping after the last; **随机** — a random other tune is picked; **单曲** — the current tune repeats
 - **速度** slider 70%–130% speeds up the drum, the galaxy and the twinkle together
 - **声** toggles mute
-- **音色** (timbre): music box (synth comb) · grand piano · yangqin (hammered dulcimer) · harp, switchable any time
+- **音色** (timbre): music box (synth comb) · grand piano · yangqin (hammered dulcimer) · harp · accordion (free-reed synth, dry double reed), switchable any time
 - **Timbre & credits**: piano samples are Salamander Grand Piano V3 (Yamaha C5, Alexander Holm, CC-BY 3.0), 12 roots C3–A5 mono AAC embedded in the page; harp samples from tonejs-instruments (10 roots C3–G5); yangqin is a modal strike-model of hammered steel strings (slightly inharmonic partials, detuned double courses, short mallet knock) generated in the background after start; the music box is pure synthesis. No external files are fetched at runtime.
 - **Drag the drum** to hand-crank it (works while paused too); the galaxy turns along a little
 
