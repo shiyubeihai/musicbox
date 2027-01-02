@@ -18,27 +18,32 @@ A tiny music box spinning in a slow galaxy. Pure front end, single file, install
 
 唱盘后面是一整片慢慢旋转的银河：两条主旋臂、两条细旋臂、暖色银心和会闪的星。
 
-### 曲目（预设 13 首）
+### 曲目（预设 16 首）
 
 | 曲目 | 时长 | 说明 |
 |---|---|---|
-| 小星星 | 0:09 | |
-| 欢乐颂 | 0:17 | |
 | 绿袖子 | 0:39 | A 小调 |
+| 小星星 | 0:29 | 完整版：六句旋律 + 低音声部 |
+| 欢乐颂 | 0:17 | |
+| 真心英雄 | 1:53 | 1=C 3/4，单遍（主歌 + 副歌） |
+| 喀秋莎 | 0:18 | 1=G 2/4，主歌 + 副歌 + 结束句 |
 | 我的祖国 | 1:01 | 1=F，主歌 → 副歌 → 尾声 |
 | 大海啊故乡 | 1:28 | 1=F 3/4，含前奏 |
-| 国际歌 | 1:24 | 1=♭B，前奏 + 主歌 + 副歌 + 尾声 |
+| 弹起我心爱的土琵琶 | 1:35 | 1=G 4/4，中段原谱按 2 拍分小节，已归一为 4/4 |
+| 纵此生 | 1:11 | 1=♭A 4/4，单遍 |
+| 歌声与微笑 | 0:45 | 1=D 4/4，主歌 + 副歌 |
 | 世界赠予我的 | 2:00 | 1=♭B，精简版：前奏 + 主歌 + 副歌 + 结尾 + 尾句 |
 | 最美好的前途 | 0:55 | 1=D，含三连音 |
-| 喀秋莎 | 0:18 | 1=G 2/4，主歌 + 副歌 + 结束句 |
-| 燕无歇 | 1:46 | 1=♭A 4/4，主歌 + 副歌两段 + 间奏 |
+| 国际歌 | 1:24 | 1=♭B，前奏 + 主歌 + 副歌 + 尾声 |
 | 东风破 | 2:36 | 1=G 4/4，主歌 + 副歌 + 结尾转 1=♭A |
-| 歌声与微笑 | 0:45 | 1=D 4/4，主歌 + 副歌 |
-| 弹起我心爱的土琵琶 | 1:35 | 1=G 4/4，中段原谱按 2 拍分小节，已归一为 4/4 |
+| 燕无歇 | 1:46 | 1=♭A 4/4，主歌 + 副歌两段 + 间奏 |
+| 逍遥叹 | 1:58 | 1=E 4/4，单遍（主歌 + 副歌 + 尾句，省前奏与间奏） |
 
 ### 怎么玩
 
 - **开始**后唱盘自动转；点曲目切换
+- **专辑**：曲目上方一行「全部专辑 / 甜蜜蜜 / 鲁冰花 / 纵此生 / 千百度」，点了只显示该专辑的曲子；连播跨专辑时专辑行自动跟着走，随机只在当前专辑内；选择会记住
+- **四张专辑**：① 甜蜜蜜（甜蜜蜜、鲁冰花、绿袖子、小星星、欢乐颂、桑塔·露琪亚、红河谷、斯卡布罗集市、友谊地久天长）② 鲁冰花（真心英雄、喀秋莎、天涯歌女、我的祖国、大海啊故乡、弹起我心爱的土琵琶、我爱你中国、长城谣、少年壮志不言愁、历史的天空）③ 纵此生（纵此生、歌声与微笑、世界赠予我的、如愿、贝加尔湖畔、最美好的前途、平凡之路、西楼儿女、干杯朋友、千百度、国际歌）④ 千百度（春庭雪、东风破、燕无歇、寂寞沙洲冷、沧海映雪歌、逍遥叹）；连播按这个顺序走完四张再从头开始
 - **❚❚ / ▶** 暂停、继续；**■** 停止并回到本曲开头
 - **播放顺序**（三选一）：**连播**（默认）一曲播完接下一首，最后一首播完绕回第一首；**随机** 播完后随机换一首，不会连着放同一首；**单曲** 本曲循环
 - **速度**滑块 70%–130%：唱盘、银河和闪烁的星一起变快/变慢
@@ -108,9 +113,9 @@ A small browser toy: a golden pinned drum turns past a steel comb and the pins m
 
 Behind the drum sits a slowly turning galaxy: two bright spiral arms, two thin ones, a warm core and twinkling stars.
 
-### Tunes (13 preset)
+### Tunes (16 preset)
 
-Twinkle Twinkle Little Star · Ode to Joy · Greensleeves · My Motherland · Oh Sea, My Hometown · The Internationale · What the World Gave Me · The Brightest Future · Katyusha · Yan Wu Xie · Dong Feng Po · Singing and Smiling · Playing My Beloved Pipa.
+Twinkle Twinkle Little Star · Ode to Joy · Greensleeves · My Motherland · Oh Sea, My Hometown · The Internationale · What the World Gave Me · The Brightest Future · Katyusha · Yan Wu Xie · Dong Feng Po · Singing and Smiling · Playing My Beloved Pipa · True Hero · Zong Ci Sheng · Xiao Yao Tan.
 
 ### Controls
 
