@@ -18,7 +18,7 @@ A tiny music box spinning in a slow galaxy. Pure front end, single file, install
 
 唱盘后面是一整片慢慢旋转的银河：两条主旋臂、两条细旋臂、暖色银心和会闪的星。
 
-### 曲目（预设 24 首）
+### 曲目（预设 27 首）
 
 | 曲目 | 时长 | 说明 |
 |---|---|---|
@@ -35,9 +35,11 @@ A tiny music box spinning in a slow galaxy. Pure front end, single file, install
 | 我的祖国 | 1:01 | 1=F，主歌 → 副歌 → 尾声 |
 | 大海啊故乡 | 1:28 | 1=F 3/4，含前奏 |
 | 弹起我心爱的土琵琶 | 1:35 | 1=G 4/4，中段原谱按 2 拍分小节，已归一为 4/4 |
+| 长城谣 | 2:25 | 1=F 4/4 ♩=76，电影《关山万里》主题曲；两段词：前奏 + 主歌 + 1 房 + 间奏 + 主歌 + 3 房收尾（原谱三段词带 2 房会到 3:15） |
 | 春庭雪 | 1:48 | 1=A 4/4，前奏 + 主歌 + 副歌 + 尾声（三连音近似为十六分） |
 | 东风破 | 2:36 | 1=G 4/4，主歌 + 副歌 + 结尾转 1=♭A |
 | 燕无歇 | 1:46 | 1=♭A 4/4，主歌 + 副歌两段 + 间奏 |
+| 寂寞沙洲冷 | 1:32 | 1=G 4/4 ♩=60，周传雄；乐队总谱式简谱只取旋律行：前奏 + 主歌 + 副歌 + 结束句；单遍 |
 | 沧海映雪歌 | 2:14 | 1=C 4/4（引月兮；原曲 石进《夜之钢琴曲八》），整体提八度（A4–C6）；单遍 |
 | 逍遥叹 | 1:58 | 1=E 4/4，单遍（主歌 + 副歌 + 尾句，省前奏与间奏） |
 | 纵此生 | 1:11 | 1=♭A 4/4，单遍 |
@@ -45,6 +47,7 @@ A tiny music box spinning in a slow galaxy. Pure front end, single file, install
 | 世界赠予我的 | 2:00 | 1=♭B，精简版：前奏 + 主歌 + 副歌 + 结尾 + 尾句 |
 | 贝加尔湖畔 | 1:55 | 1=F 4/4，前奏 + 主歌 + 副歌 + 尾声（省间奏） |
 | 最美好的前途 | 0:55 | 1=D，含三连音；连播/随机时放完自动再放一遍（约 1:50） |
+| 干杯朋友 | 2:22 | 1=D 4/4，杨海潮词曲、田震演唱；主歌 16 小节 × 两段词 + 高八度间奏 8 小节 + 结尾「干杯 朋友」5 小节 |
 | 国际歌 | 1:24 | 1=♭B，前奏 + 主歌 + 副歌 + 尾声 |
 
 ### 怎么玩
@@ -121,9 +124,9 @@ A small browser toy: a golden pinned drum turns past a steel comb and the pins m
 
 Behind the drum sits a slowly turning galaxy: two bright spiral arms, two thin ones, a warm core and twinkling stars.
 
-### Tunes (24 preset)
+### Tunes (27 preset)
 
-Sweet Honey · Lu Bing Hua · Twinkle Twinkle Little Star · Ode to Joy · Greensleeves · Red River Valley · My Motherland · Oh Sea, My Hometown · Auld Lang Syne · The Internationale · What the World Gave Me · The Brightest Future · Katyusha · The Wandering Songstress · Yan Wu Xie · Cang Hai Ying Xue Ge · Dong Feng Po · Singing and Smiling · Playing My Beloved Pipa · Zong Ci Sheng · Xiao Yao Tan.
+Sweet Honey · Lu Bing Hua · Twinkle Twinkle Little Star · Ode to Joy · Greensleeves · Red River Valley · Great Wall Ballad · My Motherland · Oh Sea, My Hometown · Auld Lang Syne · Cheers, My Friend · The Internationale · What the World Gave Me · The Brightest Future · Katyusha · The Wandering Songstress · Yan Wu Xie · Ji Mo Sha Zhou Leng · Cang Hai Ying Xue Ge · Dong Feng Po · Singing and Smiling · Playing My Beloved Pipa · Zong Ci Sheng · Xiao Yao Tan.
 
 ### Controls
 
