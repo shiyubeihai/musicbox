@@ -2,7 +2,7 @@
    改了 index.html，务必把 VERSION 加一，否则手机上还是旧的。 */
 'use strict';
 
-var VERSION = '1.1.4';
+var VERSION = '1.1.9';
 var CACHE = 'musicbox-' + VERSION;
 
 var ASSETS = [
